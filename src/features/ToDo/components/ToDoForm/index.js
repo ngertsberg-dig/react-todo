@@ -1,5 +1,29 @@
+import { useState } from 'react';
 import './index.sass';
-const ToDoForm = ({ formSubmissionHandler, formData, handleTextChange }) => {
+
+const ToDoForm = ({ addToDo }) => {
+	const [formData, setFormData] = useState({
+		name: '',
+		email: '',
+	});
+
+	const handleTextChange = (e) => {
+		const { name, value } = e.target;
+		setFormData((prevData) => ({
+			...prevData,
+			[name]: value,
+		}));
+	};
+
+	const formSubmissionHandler = (e) => {
+		e.preventDefault();
+		addToDo(formData);
+		setFormData({
+			name: '',
+			email: '',
+		});
+	};
+
 	return (
 		<form onSubmit={formSubmissionHandler}>
 			<input

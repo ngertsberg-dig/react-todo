@@ -9,12 +9,48 @@ ul
   justify-content: space-between
   align-items: center
   padding: 0.5rem 1rem
+  padding-left: 0px
   border-bottom: 1px solid #ccc
   &:last-child
     border-bottom: none
+  .icons
+    span
+      &:nth-last-child(2)
+        margin: 0px 20px
+  .delete-item,.edit-item
+    cursor: pointer
+    transition: transform 0.2s
+    &:hover
+      transform: scale(1.2)
+  li
+    p
+      margin: 0px
+      padding-left: 8px
+  .edit-todo
+    display: flex
+    align-items: center
+    gap: 8px
 
-.delete-item
-  cursor: pointer
-  transition: transform 0.2s
-  &:hover
-    transform: scale(1.2)
+    .edit-icons
+      display: flex
+      gap: 10px
+
+      span
+        cursor: pointer
+        font-size: 20px
+        padding: 6px 10px
+        border-radius: 8px
+        transition: background 0.2s ease, transform 0.1s ease
+
+        &:hover
+          background: #f0f0f0
+          transform: scale(1.1)
+
+      .decline
+        &:hover
+          background: rgba(255, 0, 0, 0.15)
+
+      .approve
+        &:hover
+          background: rgba(0, 128, 0, 0.15)
+      

@@ -7,21 +7,8 @@ const useToDos = () => {
 	];
 
 	const [toDos, setToDos] = useState([...mockData]);
-	const [formData, setFormData] = useState({
-		name: '',
-		email: '',
-	});
 
-	const handleTextChange = (e) => {
-		const { name, value } = e.target;
-		setFormData((prevData) => ({
-			...prevData,
-			[name]: value,
-		}));
-	};
-
-	const formSubmissionHandler = (e) => {
-		e.preventDefault();
+	const addToDo = (formData) => {
 		setToDos((prevData) => [
 			...prevData,
 			{
@@ -29,22 +16,21 @@ const useToDos = () => {
 				...formData,
 			},
 		]);
-		setFormData({
-			name: '',
-			email: '',
-		});
 	};
 
 	const deleteToDo = (id) => {
 		setToDos([...toDos].filter((todo) => todo.id !== id));
 	};
 
+	const updateToDo = (name, id) => {
+		setToDos([...toDos.map((todo) => (todo.id === id ? { ...todo, name } : { ...todo }))]);
+	};
+
 	return {
-		formSubmissionHandler,
-		formData,
-		handleTextChange,
+		addToDo,
 		toDos,
 		deleteToDo,
+		updateToDo,
 	};
 };
 
